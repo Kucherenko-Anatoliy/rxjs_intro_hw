@@ -1,9 +1,10 @@
 # Курси — Angular + RxJS
 
-Застосунок із двома сторінками (навігація зверху):
+Застосунок із трьома сторінками (навігація зверху):
 
 1. **Пошук** (`/`) — реактивний пошук курсів за назвою.
-2. **Керування** (`/manager`) — керування списком курсів через `BehaviorSubject`.
+2. **Фільтр** (`/filter`) — комбінований фільтр (назва + категорія) через `combineLatest`.
+3. **Керування** (`/manager`) — керування списком курсів через `BehaviorSubject`.
 
 ## 1. Реактивний пошук (`CoursesPage`)
 
@@ -20,7 +21,23 @@ searchControl.valueChanges.pipe(
 
 - Дані через `CoursesService` як `Observable<Course[]>`; пошук лише за `title`; порожній запит → весь список.
 
-## 2. Керування курсами через BehaviorSubject (`CoursesManagerPage`)
+## 2. Комбінований фільтр (`CoursesFilterPage`)
+
+Окремі потоки тексту пошуку та обраної категорії об'єднуються через `combineLatest` зі списком курсів із сервісу:
+
+```ts
+combineLatest([title$, category$, coursesService.getAll()]).pipe(
+  map(([term, category, courses]) =>
+    courses
+      .filter(c => !term || c.title.toLowerCase().includes(term.toLowerCase())) // лише за title
+      .filter(c => category === 'all' || c.category === category)),             // select категорії
+)
+```
+
+- Працюють разом: за назвою, за категорією, або одночасно; порожні фільтри → весь список.
+- ≥6 курсів і ≥3 категорії (Frontend, Backend, Programming, DevOps). Фільтр за категорією — через `<select>`.
+
+## 3. Керування курсами через BehaviorSubject (`CoursesManagerPage`)
 
 `course-manager.service.ts` — приватний `BehaviorSubject<Course[]>` як єдине джерело правди, публічний `courses$: Observable<Course[]>`, методи `addCourse()` / `deleteCourse()`.
 
@@ -49,4 +66,4 @@ npm install
 npm start        # http://localhost:4200/
 ```
 
-Скріншоти роботи — у каталозі `screenshots/` (`01–04` — пошук; `manager-01..03` — список / додавання / видалення).
+Скріншоти роботи — у каталозі `screenshots/`: `01–04` — пошук; `filter-01..04` — повний список / за назвою / за категорією / комбіновано; `manager-01..03` — список / додавання / видалення.

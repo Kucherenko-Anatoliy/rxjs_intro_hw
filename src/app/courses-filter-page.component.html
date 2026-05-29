@@ -1,0 +1,74 @@
+<div class="filter-page">
+  <header class="page-head">
+    <h1>Фільтр курсів</h1>
+    <p class="subtitle">Пошук за назвою та категорією одночасно — через RxJS combineLatest</p>
+  </header>
+
+  @if (vm$ | async; as vm) {
+    <!-- Панель фільтрів: текстовий пошук + select категорії -->
+    <div class="filters-bar">
+      <div class="filter-field search-field">
+        <span class="field-icon">🔍</span>
+        <input
+          class="filter-input"
+          type="text"
+          [formControl]="titleControl"
+          placeholder="Пошук за назвою…"
+          autocomplete="off"
+        />
+        @if (titleControl.value) {
+          <button class="clear-input-btn" (click)="titleControl.setValue('')" title="Очистити">✕</button>
+        }
+      </div>
+
+      <div class="filter-field">
+        <select class="filter-select" [formControl]="categoryControl">
+          <option value="all">Усі категорії</option>
+          @for (cat of vm.categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      @if (isFiltered) {
+        <button class="btn-clear-all" (click)="clearFilters()">✕ Скинути фільтри</button>
+      }
+    </div>
+
+    <!-- Лічильник результатів -->
+    <p class="results-count">
+      @if (isFiltered) {
+        Знайдено <strong>{{ vm.courses.length }}</strong> із {{ vm.total }}
+        <span class="filter-summary">
+          @if (titleControl.value) { — назва містить "<em>{{ titleControl.value }}</em>" }
+          @if (titleControl.value && categoryControl.value !== 'all') { , }
+          @if (categoryControl.value !== 'all') { категорія = <em>{{ categoryControl.value }}</em> }
+        </span>
+      } @else {
+        Показано всі <strong>{{ vm.courses.length }}</strong> курси
+      }
+    </p>
+
+    <!-- Сітка карток курсів -->
+    @if (vm.courses.length > 0) {
+      <div class="courses-grid">
+        @for (course of vm.courses; track course.id) {
+          <div class="course-card">
+            <div class="course-card__top">
+              <span class="tag">{{ course.category }}</span>
+              <span class="duration">⏱ {{ course.duration }}</span>
+            </div>
+            <h3 class="course-card__title">{{ course.title }}</h3>
+            <div class="course-card__bottom"><span class="course-id">#{{ course.id }}</span></div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-icon">📚</div>
+        <p class="empty-text">Жоден курс не відповідає фільтрам.</p>
+        <button class="btn-clear-all" (click)="clearFilters()">✕ Скинути фільтри</button>
+      </div>
+    }
+  }
+</div>

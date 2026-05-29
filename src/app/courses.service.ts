@@ -20,6 +20,11 @@ export class CoursesService {
     { id: 6, title: 'Angular: патерни та продуктивність', category: 'Frontend', duration: '14 годин' },
   ];
 
+  /** Повертає весь список курсів як Observable. */
+  getAll(): Observable<Course[]> {
+    return of(this.courses).pipe(delay(200));
+  }
+
   /** Пошук курсів за назвою (title). Порожній запит → весь список. */
   search(term: string): Observable<Course[]> {
     const q = term.trim().toLowerCase();
