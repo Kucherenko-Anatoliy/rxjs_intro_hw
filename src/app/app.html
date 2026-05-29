@@ -1,1 +1,9 @@
-<router-outlet></router-outlet>
+<nav class="app-nav">
+  <span class="nav-brand">🎓 Courses</span>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Пошук</a>
+  <a routerLink="/manager" routerLinkActive="active" class="nav-link">Керування</a>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

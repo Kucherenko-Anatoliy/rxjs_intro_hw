@@ -1,10 +1,13 @@
-# Реактивний пошук курсів — Angular + RxJS
+# Курси — Angular + RxJS
 
-Сторінка `CoursesPage` зі списком курсів і полем пошуку. Пошук реактивний: введення тексту через невелику затримку автоматично оновлює список (без перезавантаження сторінки).
+Застосунок із двома сторінками (навігація зверху):
 
-## RxJS
+1. **Пошук** (`/`) — реактивний пошук курсів за назвою.
+2. **Керування** (`/manager`) — керування списком курсів через `BehaviorSubject`.
 
-Потік значень з поля вводу обробляється операторами:
+## 1. Реактивний пошук (`CoursesPage`)
+
+Потік значень з поля вводу обробляється операторами RxJS:
 
 ```ts
 searchControl.valueChanges.pipe(
@@ -15,19 +18,28 @@ searchControl.valueChanges.pipe(
 )
 ```
 
-- Дані отримуються через `CoursesService` як `Observable<Course[]>`.
-- Пошук виконується **тільки за полем `title`** (без урахування регістру).
-- Порожній запит → показується весь список.
-- ≥5 курсів у тестових даних; курс містить `id`, `title`, `category`, `duration`.
+- Дані через `CoursesService` як `Observable<Course[]>`; пошук лише за `title`; порожній запит → весь список.
+
+## 2. Керування курсами через BehaviorSubject (`CoursesManagerPage`)
+
+`course-manager.service.ts` — приватний `BehaviorSubject<Course[]>` як єдине джерело правди, публічний `courses$: Observable<Course[]>`, методи `addCourse()` / `deleteCourse()`.
+
+- Форма створення курсу (`title`, `category`, `duration`) на Reactive Forms.
+- Додавання/видалення оновлюють список **автоматично** (через `BehaviorSubject`), список рендериться через `async pipe`.
+- 3 стартові курси; новому курсу присвоюється унікальний `id`.
+
+Курс містить `id`, `title`, `category`, `duration`.
 
 ## Структура
 
 ```
 src/app/
-  course.model.ts            — інтерфейс Course
-  courses.service.ts         — тестові дані + search(): Observable<Course[]>
-  courses-page.component.*    — сторінка CoursesPage (поле пошуку + список)
-  app.routes.ts              — '' → CoursesPage
+  course.model.ts                 — інтерфейс Course
+  courses.service.ts              — пошук: search(): Observable<Course[]>
+  courses-page.component.*         — сторінка пошуку
+  course-manager.service.ts       — BehaviorSubject зі списком курсів
+  courses-manager-page.component.* — сторінка керування (форма + список)
+  app.routes.ts / app.*            — маршрути та навігація
 ```
 
 ## Запуск
@@ -37,4 +49,4 @@ npm install
 npm start        # http://localhost:4200/
 ```
 
-Скріншоти роботи — у каталозі `screenshots/`.
+Скріншоти роботи — у каталозі `screenshots/` (`01–04` — пошук; `manager-01..03` — список / додавання / видалення).

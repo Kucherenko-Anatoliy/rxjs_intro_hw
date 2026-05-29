@@ -1,0 +1,71 @@
+<div class="manager">
+  <header class="manager-head">
+    <h1>Керування курсами</h1>
+    <p class="subtitle">Список зберігається у BehaviorSubject та оновлюється автоматично</p>
+  </header>
+
+  <div class="layout">
+    <!-- Форма створення нового курсу -->
+    <section class="panel form-panel">
+      <h2 class="panel-title">Новий курс</h2>
+
+      <form [formGroup]="form" (ngSubmit)="addCourse()" novalidate class="course-form">
+        <label class="field">
+          <span class="field-label">Назва курсу</span>
+          <input class="field-input" formControlName="title" placeholder="Напр. Основи Angular" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Категорія</span>
+          <input class="field-input" formControlName="category" placeholder="Напр. Frontend" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Тривалість</span>
+          <input class="field-input" formControlName="duration" placeholder="Напр. 10 годин" />
+        </label>
+
+        <button class="btn-add" type="submit">＋ Додати курс</button>
+      </form>
+    </section>
+
+    <!-- Список курсів через async pipe (Observable) -->
+    <section class="panel list-panel">
+      <h2 class="panel-title">
+        Курси
+        @if (courses$ | async; as list) {
+          <span class="counter">{{ list.length }}</span>
+        }
+      </h2>
+
+      @if (courses$ | async; as list) {
+        @if (list.length > 0) {
+          <ul class="cards">
+            @for (course of list; track course.id) {
+              <li class="card">
+                <div class="card-body">
+                  <h3 class="card-title">{{ course.title }}</h3>
+                  <div class="card-meta">
+                    <span class="chip">{{ course.category }}</span>
+                    <span class="dot">•</span>
+                    <span class="time">⏱ {{ course.duration }}</span>
+                  </div>
+                </div>
+                <button
+                  class="btn-del"
+                  type="button"
+                  (click)="removeCourse(course.id)"
+                  [attr.aria-label]="'Видалити ' + course.title"
+                >
+                  Видалити
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="empty">Курсів поки немає. Додайте перший через форму зліва.</p>
+        }
+      }
+    </section>
+  </div>
+</div>
