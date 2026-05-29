@@ -1,0 +1,54 @@
+<div class="page">
+  <header class="page-head">
+    <h1>Пошук курсів</h1>
+    <p class="subtitle">Реактивний пошук за назвою через RxJS (debounceTime · distinctUntilChanged · switchMap)</p>
+  </header>
+
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input
+      class="search-input"
+      type="text"
+      [formControl]="searchControl"
+      placeholder="Введіть назву курсу…"
+      autocomplete="off"
+    />
+    @if (searchControl.value) {
+      <button class="clear-btn" (click)="searchControl.setValue('')" title="Очистити">✕</button>
+    }
+  </div>
+
+  @if (vm$ | async; as vm) {
+    @if (vm.loading) {
+      <div class="status">
+        <div class="spinner"></div>
+        <span>Завантаження…</span>
+      </div>
+    } @else {
+      <p class="count">Знайдено курсів: <strong>{{ vm.courses.length }}</strong></p>
+
+      @if (vm.courses.length > 0) {
+        <ul class="list">
+          @for (course of vm.courses; track course.id) {
+            <li class="card">
+              <div class="card-main">
+                <h3 class="card-title">{{ course.title }}</h3>
+                <div class="card-meta">
+                  <span class="chip">{{ course.category }}</span>
+                  <span class="dot">•</span>
+                  <span class="time">⏱ {{ course.duration }}</span>
+                </div>
+              </div>
+              <span class="card-id">#{{ course.id }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty">
+          <div class="empty-icon">📭</div>
+          <p>За запитом «{{ searchControl.value }}» нічого не знайдено.</p>
+        </div>
+      }
+    }
+  }
+</div>
