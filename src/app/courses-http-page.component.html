@@ -1,0 +1,42 @@
+<div class="http-page">
+  <header class="page-head">
+    <div>
+      <h1>Курси з API</h1>
+      <p class="subtitle">GET http://localhost:3000/courses через HttpClient (json-server)</p>
+    </div>
+    @if (state$ | async; as state) {
+      <button class="reload-btn" (click)="reload()" [disabled]="state.status === 'loading'">Оновити</button>
+    }
+  </header>
+
+  @if (state$ | async; as state) {
+    @switch (state.status) {
+      @case ('loading') {
+        <div class="state state--loading">
+          <div class="spinner"></div>
+          <p>Завантаження курсів…</p>
+        </div>
+      }
+      @case ('error') {
+        <div class="state state--error">
+          <p class="error-msg">⚠ {{ state.message }}</p>
+          <button class="retry-btn" (click)="reload()">Спробувати ще раз</button>
+        </div>
+      }
+      @case ('success') {
+        <ul class="list">
+          @for (course of state.courses; track course.id) {
+            <li class="card">
+              <h3 class="card-title">{{ course.title }}</h3>
+              <div class="card-meta">
+                <span class="chip">{{ course.category }}</span>
+                <span class="dot">•</span>
+                <span class="time">⏱ {{ course.duration }} год</span>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</div>

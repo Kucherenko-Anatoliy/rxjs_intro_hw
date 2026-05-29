@@ -1,10 +1,11 @@
 # Курси — Angular + RxJS
 
-Застосунок із трьома сторінками (навігація зверху):
+Застосунок із чотирма сторінками (навігація зверху):
 
 1. **Пошук** (`/`) — реактивний пошук курсів за назвою.
 2. **Фільтр** (`/filter`) — комбінований фільтр (назва + категорія) через `combineLatest`.
 3. **Керування** (`/manager`) — керування списком курсів через `BehaviorSubject`.
+4. **HTTP** (`/http`) — завантаження курсів з mock API (json-server) через `HttpClient`.
 
 ## 1. Реактивний пошук (`CoursesPage`)
 
@@ -37,6 +38,16 @@ combineLatest([title$, category$, coursesService.getAll()]).pipe(
 - Працюють разом: за назвою, за категорією, або одночасно; порожні фільтри → весь список.
 - ≥6 курсів і ≥3 категорії (Frontend, Backend, Programming, DevOps). Фільтр за категорією — через `<select>`.
 
+## 4. Завантаження через HTTP (`CoursesHttpPage`)
+
+`http-course.service.ts` робить `GET http://localhost:3000/courses` через `HttpClient` і повертає `Observable<HttpCourse[]>`. Стан в'юхи — discriminated union `CoursesState`: `loading` / `success` / `error` (з кнопкою повтору). Штучна затримка 700мс (інтерсептор) робить індикатор завантаження видимим.
+
+Mock API — `server/db.json`. Запуск:
+
+```bash
+npm run json-server   # GET http://localhost:3000/courses
+```
+
 ## 3. Керування курсами через BehaviorSubject (`CoursesManagerPage`)
 
 `course-manager.service.ts` — приватний `BehaviorSubject<Course[]>` як єдине джерело правди, публічний `courses$: Observable<Course[]>`, методи `addCourse()` / `deleteCourse()`.
@@ -66,4 +77,4 @@ npm install
 npm start        # http://localhost:4200/
 ```
 
-Скріншоти роботи — у каталозі `screenshots/`: `01–04` — пошук; `filter-01..04` — повний список / за назвою / за категорією / комбіновано; `manager-01..03` — список / додавання / видалення.
+Скріншоти роботи — у каталозі `screenshots/`: `01–04` — пошук; `filter-01..04` — повний список / за назвою / за категорією / комбіновано; `manager-01..03` — список / додавання / видалення; `http-01..03` — завантаження / успіх / помилка.

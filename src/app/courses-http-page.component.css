@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #1e2230;
+}
+
+.http-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle { margin: 0.4rem 0 0; color: #6b7280; font-size: 0.9rem; }
+
+.reload-btn {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.reload-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* States */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.state--loading { color: #9ca3af; }
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e1e6ef;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.state--error {
+  background: #fff5f5;
+  border: 1.5px solid #fecaca;
+  border-radius: 12px;
+  color: #dc2626;
+}
+.error-msg { margin: 0; font-weight: 500; }
+
+.retry-btn {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* List */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+
+.card {
+  background: #fff;
+  border: 1px solid #eceef3;
+  border-left: 4px solid #6366f1;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 2px 6px rgba(30, 34, 48, 0.04);
+}
+
+.card-title { margin: 0 0 0.45rem; font-size: 1.05rem; font-weight: 700; }
+.card-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6b7280; }
+.chip { background: #e0e7ff; color: #4338ca; font-weight: 600; padding: 0.12rem 0.6rem; border-radius: 999px; }
+.dot { color: #cbd5e1; }
